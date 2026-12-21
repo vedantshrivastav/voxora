@@ -1,6 +1,8 @@
+import { useUserSync } from "@/hooks/use-user-sync";
 import { NativeTabs } from "expo-router/native-tabs";
 
 export default function TabLayout() {
+  useUserSync();
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">

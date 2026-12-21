@@ -1,5 +1,7 @@
 import "@/global.css";
+import { queryClient } from "@/lib/query/client";
 import { ClerkProvider, useAuth } from "@clerk/expo";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 
 export default function RootLayout() {
@@ -10,9 +12,11 @@ export default function RootLayout() {
   }
 
   return (
-    <ClerkProvider publishableKey={publishableKey}>
-      <RootNavigator />
-    </ClerkProvider>
+    <QueryClientProvider client={queryClient}>
+      <ClerkProvider publishableKey={publishableKey}>
+        <RootNavigator />
+      </ClerkProvider>
+    </QueryClientProvider>
   );
 }
 
